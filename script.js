@@ -17,11 +17,19 @@ function gridSize(size){
     return divGrid;
 }
 
+gridSize(22);
+
 document.querySelectorAll('.cell').forEach((cell) => { 
     cell.addEventListener('mouseenter', () => {
-    element.style.backgroundColor = getRandomColor();
+        cell.style.backgroundColor = getRandomColor();
     });
 });
-gridSize(22);
+
+function getRandomColor(){
+    const r = Math.floor(Math.random() * 256);
+    const g = Math.floor(Math.random() * 256);
+    const b = Math.floor(Math.random() * 256);
+    return `rgb(${r},${g},${b})`;
+}
 
 
