@@ -17,6 +17,6 @@ function gridSize(size){
     return divGrid;
 }
 
-gridSize(16);
+gridSize(22);
 
 
