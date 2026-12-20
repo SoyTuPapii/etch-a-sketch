@@ -17,6 +17,11 @@ function gridSize(size){
     return divGrid;
 }
 
+document.querySelectorAll('.cell').forEach((cell) => { 
+    cell.addEventListener('mouseenter', () => {
+    element.style.backgroundColor = getRandomColor();
+    });
+});
 gridSize(22);
 
 
