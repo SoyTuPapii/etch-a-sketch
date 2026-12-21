@@ -9,8 +9,25 @@
 </head>
 <body>
     <h1>Etch-a-Sketch</h1>
-    <div id="container">
-        
+    <div id="content">
+        <div id="card-container">
+            <div class="card" id="instructions">
+                <p>Click and drag to draw!</p>
+            </div>
+            <div class="card" id="color-selector"><p>Drawing Color:</p>
+                <input type="color" id="color-picker" value="#000000">
+            </div>
+            <div class="card" id="button-card">
+                <button id="pen">Pen</button>
+                <button id="rainbow">Rainbow</button>
+                <button id="eraser">Eraser</button>
+                <button id="clear">Clear</button>
+            </div>
+            
+            
+        </div>
+        <div id="container"></div>  
     </div>
+    
 </body>
 </html>
