@@ -40,6 +40,17 @@ h1 {
 
 #instructions {
     transform: rotate(.5deg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+}
+
+
+#grid-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 #color-card {
