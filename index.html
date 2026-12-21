@@ -13,17 +13,18 @@
         <div id="card-container">
             <div class="card" id="instructions">
                 <p>Click and drag to draw!</p>
-                <div id="grid-toggle">
-                    <input id="grid-toggle-input" type="checkbox">
-                    <label for="grid-toggle-input" id="grid-toggle-label">Grid Lines</label>
-                </div>
             </div>
             <div class="card" id="color-card"><p>Drawing Color:</p>
                 <input type="color" id="color-picker" value="#000000">
             </div>
             <div class="card" id="grid-card">
-                <label for="sizeSlider">Grid Size: <span id="sizeVal1">16</span> x <span id="sizeVal2">16</span></label>
-                <input type="range" id="sizeSlider" min="2" max="150" value="16">
+                <div id="grid-adjust">
+                    <label for="sizeSlider">Grid Size: <span id="sizeVal1">16</span> x <span id="sizeVal2">16</span></label>
+                    <input type="range" id="sizeSlider" min="2" max="100" value="16">
+                </div>
+                <div id="grid-button-container">
+                    <button id="grid-button">Hide Grid</button>
+                </div>
             </div>
             <div class="card" id="button-card">
                 <button id="pen">Pen</button>
