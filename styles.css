@@ -87,7 +87,12 @@ h1 {
     transform: rotate(-2deg);
     border-radius: 12px;
     font-size: 22px;
-    font-weight: 900px;
+    transition: transform 1s ease, box-shadow 1s ease;
+}
+#button-card button:active {
+    transform: rotate(-2deg) translateY(5px);
+    box-shadow: 0 1px 0 #2d3436;
+    transition: transform 0.04s ease, box-shadow 0.04s ease;
 }
 
 #pen {
