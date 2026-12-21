@@ -7,7 +7,7 @@ body{
 }
 
 h1 {
-    font-size: 58px;
+    font-size: 52px;
     color: rgb(9, 248, 236); 
     transform: translateX(100px) rotate(2deg);
     margin: 80px;
@@ -54,25 +54,52 @@ h1 {
     margin: 0;
     font-weight: 900;
     text-shadow: 0 1px #000000;
-  transition: text-shadow 0.4s ease;
 }
 
 
 #color-card {
+    justify-content: center;
     align-items: center;
     gap: 8px;
     transform: rotate(-.5deg);
+    padding: 1%;
 }
+
+#color-card p {
+    color: #000000;
+    font-size: 24px;
+    font-weight: 900;
+}
+
 
 #color-picker {
     width: 50px;
     height: 50px;
     border: 3px solid #2d3436;
     border-radius: 50%;
+    cursor: pointer;
+    flex-shrink: 0;
 }
+
+#current-color{
+    height: 80%;
+    width: 35%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    border: 3px solid #2d3436;
+    border-radius: 12px;
+    padding-left: 12px;
+}
+
+#color-card #color-code {
+    font-size: 20px;
+}
+
 #grid-card{
-   flex-direction: row;
-   justify-content: space-around;
+    flex-direction: row;
+    justify-content: space-around;
     align-items: center;
     gap: 8px;
     padding: 12px 0 
