@@ -7,9 +7,10 @@ body{
 }
 
 h1 {
-    font-size: 48px;
-    color: rgb(9, 248, 236);
-    transform: rotate(2deg);
+    font-size: 58px;
+    color: rgb(9, 248, 236); 
+    transform: translateX(100px) rotate(2deg);
+    margin: 80px;
 }
 
 #content {
