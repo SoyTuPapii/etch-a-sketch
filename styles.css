@@ -46,12 +46,6 @@ h1 {
 }
 
 
-#grid-toggle {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
 #color-card {
     align-items: center;
     gap: 8px;
@@ -64,12 +58,23 @@ h1 {
     border: 3px solid #2d3436;
     border-radius: 50%;
 }
-
 #grid-card{
+   flex-direction: row;
+   justify-content: space-around;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0 
+}
+
+#grid-adjust{
+    display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    width: 80%;
+    flex-shrink: 0;
 }
+
 
 #sizeSlider {
     width: 90%;
@@ -77,6 +82,34 @@ h1 {
     cursor: pointer;
     appearance: none;
     border: 2px solid #2d3436;
+}
+
+#sizeVal1, #sizeVal2 {
+    background: linear-gradient(135deg, #c4c0f0, #6c5ce7);
+    color: white;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 18px;
+}
+#grid-button-container{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#grid-button {
+    width: 90%;
+    height: 70%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    transform: rotate(-2deg);
+    border-radius: 12px;
+    font-size: 18px;
+    transition: transform 1s ease, box-shadow 1s ease;
 }
 
 #button-card {
@@ -87,7 +120,7 @@ h1 {
     justify-content: space-around;
     
 }
-#button-card button{
+#button-card button {
     width: 22%;
     height: 50px;
     display: flex;
@@ -99,7 +132,7 @@ h1 {
     font-size: 22px;
     transition: transform 1s ease, box-shadow 1s ease;
 }
-#button-card button:active {
+#button-card button:active, #grid-button:active {
     transform: rotate(-2deg) translateY(5px);
     box-shadow: 0 1px 0 #2d3436;
     transition: transform 0.04s ease, box-shadow 0.04s ease;
