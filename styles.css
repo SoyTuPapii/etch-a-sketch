@@ -83,14 +83,15 @@ h1 {
 
 #current-color{
     height: 80%;
-    width: 35%;
+    width: auto;
     display: flex;
     flex-direction: row;
+    flex-shrink: 0;
     align-items: center;
     gap: 8px;
     border: 3px solid #2d3436;
     border-radius: 12px;
-    padding-left: 12px;
+    padding: 0 12px;
 }
 
 #color-card #color-code {
@@ -101,7 +102,6 @@ h1 {
     flex-direction: row;
     justify-content: space-around;
     align-items: center;
-    gap: 8px;
     padding: 12px 0 
 }
 
@@ -109,9 +109,14 @@ h1 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     width: 80%;
     flex-shrink: 0;
+}
+
+#grid-text {
+    font-size: 20px;
+    font-weight: 900;
 }
 
 
@@ -127,9 +132,11 @@ h1 {
     background: linear-gradient(135deg, #c4c0f0, #6c5ce7);
     color: white;
     padding: 8px 10px;
-    border-radius: 8px;
+    border: 3px solid #2d3436;
+    border-radius: 10px;
     font-weight: 700;
     font-size: 18px;
+    text-shadow: 1px 1px 0 #2d3436;
 }
 #grid-button-container{
     width: 100%;
@@ -137,8 +144,10 @@ h1 {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding-right: 4px;
 }
 #grid-button {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
     width: 90%;
     height: 70%;
     display: flex;
@@ -146,6 +155,7 @@ h1 {
     align-items: center;
     box-sizing: border-box;
     transform: rotate(-2deg);
+    cursor: pointer;
     border-radius: 12px;
     font-size: 18px;
     transition: transform 1s ease, box-shadow 1s ease;
@@ -167,6 +177,7 @@ h1 {
     align-items: center;
     box-sizing: border-box;
     transform: rotate(-2deg);
+    cursor: pointer;
     border-radius: 12px;
     font-size: 22px;
     transition: transform 1s ease, box-shadow 1s ease;
