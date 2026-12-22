@@ -227,3 +227,25 @@ h1 {
 #container.no-border .cell {
   border: none;
 }
+
+footer { 
+  margin-top: 40px; 
+  text-align: center; 
+  color: #ffffff; 
+  font-size: 20px; 
+  font-weight: 700;
+  text-shadow: 1px 1px 2px #2d3436;
+}
+
+footer a { 
+  color: #5eff00; 
+  text-decoration: none; 
+  font-size: 24px; 
+  font-weight: 900; 
+  text-shadow: 1px 1px 2px #000000;
+}
+
+footer a:hover {
+    color:#ffe600;
+    font-size: 30px;
+}
