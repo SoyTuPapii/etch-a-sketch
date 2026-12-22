@@ -1,5 +1,4 @@
 function gridSize(size){
-    const container = document.querySelector('#container');
     container.innerHTML = ''; //clear previous grid
     const cellPercentage = 100 / size; //ensure it wraps
 
@@ -16,13 +15,70 @@ function gridSize(size){
     }
 }
 
-gridSize(16);
+const container = document.querySelector('#container');
+const colorPicker = document.querySelector(`#color-picker`);
+let currentColor = '#000000'; //default
+let colorCode = document.querySelector(`#color-code`);
+
+colorPicker.addEventListener(`input`, (event) => {
+    currentColor = event.target.value;
+    colorCode.innerHTML = currentColor;
+});
+
+//initialize buttons
+const gridBtn = document.querySelector(`#grid-button`);
+const penBtn = document.querySelector(`#pen`);
+const rainbowBtn = document.querySelector(`#rainbow`);
+const eraserBtn = document.querySelector(`#eraser`);
+const clearBtn = document.querySelector(`#clear`);
+
+const gridSlider = document.querySelector("#sizeSlider");
+let currentGridSize = gridSlider.value;
+let penToggle = true; //default
+let rainbowToggle = false;
+let eraseToggle = false;
+
+gridSlider.addEventListener('input', (event) => {
+    currentGridSize = event.target.value;
+    gridSize(currentGridSize);
+
+    //update grid squares
+    const gridDim = document.getElementsByClassName(`grid-dimension`);
+    for(const i of gridDim)
+        i.innerHTML = currentGridSize;
+})
+
+gridBtn.addEventListener("click", (event) => {
+    container.classList.toggle(`no-border`);
+});
+
+penBtn.addEventListener("click", (event) => {
+    penToggle = !penToggle;
+});
+
+rainbowBtn.addEventListener("click", (event) => {
+    rainbowToggle = !rainbowToggle;
+});
+
+eraserBtn.addEventListener("click", (event) => {
+    eraseToggle = !eraseToggle;
+});
+
+clearBtn.addEventListener("click", (event) => {
+    gridSize(currentGridSize);
+});
 
 document.querySelectorAll('.cell').forEach((cell) => { 
     cell.addEventListener('mouseenter', () => {
         cell.style.backgroundColor = getRandomColor();
     });
 });
+
+function getCurrentColor() {
+    if(penToggle) return getPenColor();
+    else if(rainbowToggle) return getRandomColor();
+    else if(eraseToggle) return `#ffffff`;
+}
 
 function getRandomColor(){
     const r = Math.floor(Math.random() * 256);
@@ -31,4 +87,10 @@ function getRandomColor(){
     return `rgb(${r},${g},${b})`;
 }
 
+function getPenColor() {
 
+}
+
+
+
+gridSize(16); //initial call
