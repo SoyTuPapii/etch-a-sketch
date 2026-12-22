@@ -221,7 +221,7 @@ h1 {
     width: 16px;
     height: 16px;
     box-sizing: border-box;
-    border: 2px solid rgb(163, 162, 162);
+    border: 0.5px solid rgb(163, 162, 162);
 }
 
 #container.no-border .cell {
