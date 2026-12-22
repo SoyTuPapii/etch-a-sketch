@@ -221,3 +221,6 @@ h1 {
     border: 2px solid rgb(163, 162, 162);
 }
 
+#container.no-border .cell {
+  border: none;
+}
