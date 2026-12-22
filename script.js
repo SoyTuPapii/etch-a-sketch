@@ -1,7 +1,6 @@
 let isMouseDown = false;
 document.addEventListener(`mousedown`, () => (isMouseDown = true)); //tracks when the mouse is clicked
 document.addEventListener(`mouseup`, () => (isMouseDown = false));
-
 function gridSize(size){
     container.innerHTML = ''; //clear previous grid
     const cellPercentage = 100 / size; //ensure it wraps
@@ -12,9 +11,13 @@ function gridSize(size){
         div.style.width = `${cellPercentage}%`;
         div.style.height = `${cellPercentage}%`;
 
-        div.addEventListener('mouseenter', () => {
-            if ()
+        div.addEventListener('mousedown', () => {
             div.style.backgroundColor = getCurrentColor();
+        });
+
+        div.addEventListener('mouseenter', () => {
+            if (isMouseDown)
+                div.style.backgroundColor = getCurrentColor();
         });
         container.appendChild(div);
     }
@@ -61,30 +64,36 @@ penBtn.addEventListener("click", (event) => {
     penToggle = true;
     rainbowToggle = false;
     eraseToggle = false;
+    resetButtons();
+    penBtn.innerHTML = '✔ Pen';
 });
 
 rainbowBtn.addEventListener("click", (event) => {
     rainbowToggle = true;
     penToggle = false;
     eraseToggle = false;
+    resetButtons();
+    rainbowBtn.innerHTML = '✔ Rainbow';
 });
 
 eraserBtn.addEventListener("click", (event) => {
     eraseToggle = true;
     penToggle = false;
     rainbowToggle = false;
-
+    resetButtons();
+    eraserBtn.innerHTML = '✔ Eraser';
 });
 
 clearBtn.addEventListener("click", (event) => {
     gridSize(currentGridSize);
+    resetButtons();
 });
 
-document.querySelectorAll('.cell').forEach((cell) => { 
-    cell.addEventListener('mouseenter', () => {
-        cell.style.backgroundColor = getRandomColor();
-    });
-});
+function resetButtons(){
+    penBtn.innerHTML = "Pen";
+    rainbowBtn.innerHTML = "Rainbow";
+    eraserBtn.innerHTML = "Eraser";
+}
 
 function getCurrentColor() {
     if(penToggle) return currentColor;
