@@ -1,3 +1,7 @@
+let isMouseDown = false;
+document.addEventListener(`mousedown`, () => (isMouseDown = true)); //tracks when the mouse is clicked
+document.addEventListener(`mouseup`, () => (isMouseDown = false));
+
 function gridSize(size){
     container.innerHTML = ''; //clear previous grid
     const cellPercentage = 100 / size; //ensure it wraps
@@ -9,7 +13,8 @@ function gridSize(size){
         div.style.height = `${cellPercentage}%`;
 
         div.addEventListener('mouseenter', () => {
-            div.style.backgroundColor = getRandomColor();
+            if ()
+            div.style.backgroundColor = getCurrentColor();
         });
         container.appendChild(div);
     }
@@ -53,15 +58,22 @@ gridBtn.addEventListener("click", (event) => {
 });
 
 penBtn.addEventListener("click", (event) => {
-    penToggle = !penToggle;
+    penToggle = true;
+    rainbowToggle = false;
+    eraseToggle = false;
 });
 
 rainbowBtn.addEventListener("click", (event) => {
-    rainbowToggle = !rainbowToggle;
+    rainbowToggle = true;
+    penToggle = false;
+    eraseToggle = false;
 });
 
 eraserBtn.addEventListener("click", (event) => {
-    eraseToggle = !eraseToggle;
+    eraseToggle = true;
+    penToggle = false;
+    rainbowToggle = false;
+
 });
 
 clearBtn.addEventListener("click", (event) => {
@@ -75,7 +87,7 @@ document.querySelectorAll('.cell').forEach((cell) => {
 });
 
 function getCurrentColor() {
-    if(penToggle) return getPenColor();
+    if(penToggle) return currentColor;
     else if(rainbowToggle) return getRandomColor();
     else if(eraseToggle) return `#ffffff`;
 }
@@ -86,11 +98,5 @@ function getRandomColor(){
     const b = Math.floor(Math.random() * 256);
     return `rgb(${r},${g},${b})`;
 }
-
-function getPenColor() {
-
-}
-
-
 
 gridSize(16); //initial call
